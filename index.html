@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImageFilter | Filtros de imagem</title>
+  <meta name="description" content="Aplique filtros e ajustes em fotos direto no navegador, compare antes e depois e baixe o resultado. A imagem não sai do seu computador.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca">🎨 ImageFilter</h1>
+    <div class="topo__acoes">
+      <label class="btn ghost" for="arquivo">📁 Abrir foto</label>
+      <input type="file" id="arquivo" accept="image/*" hidden>
+      <button class="btn" id="baixar">⬇ Baixar</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="palco" id="palco">
+      <div class="comparar" id="comparar">
+        <canvas id="tela" aria-label="Imagem com filtros"></canvas>
+        <div class="antes" id="antes"><canvas id="original" aria-hidden="true"></canvas></div>
+        <div class="divisor" id="divisor" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>◀ ▶</span></div>
+        <span class="tag t-antes">Antes</span><span class="tag t-depois">Depois</span>
+      </div>
+      <p class="solte" id="solte">Solte uma imagem aqui</p>
+      <div class="barra-img">
+        <label class="chk"><input type="checkbox" id="modo-comp"> Comparar antes/depois</label>
+        <span class="info" id="info"></span>
+        <div class="gira">
+          <button class="icone" id="girar-e" aria-label="Girar para a esquerda">↺</button>
+          <button class="icone" id="girar-d" aria-label="Girar para a direita">↻</button>
+          <button class="icone" id="espelhar" aria-label="Espelhar">⇋</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="painel">
+      <h2>Filtros prontos</h2>
+      <div class="presets" id="presets"></div>
+      <h2>Ajustes <button class="link" id="resetar">Desfazer tudo</button></h2>
+      <div class="ajustes" id="ajustes"></div>
+      <h2>Exportar</h2>
+      <div class="exportar">
+        <label>Formato <select id="formato"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+        <label>Qualidade <input type="range" id="qualidade" min="50" max="100" value="92"> <output id="qual-v">92%</output></label>
+      </div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
